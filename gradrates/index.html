@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virginia High School Graduation Rates</title>
+
+  <!-- Roboto / Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Plotly -->
+  <script src="https://cdn.plot.ly/plotly-2.26.1.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Virginia High School Graduation Rates</h1>
+      <p class="subtitle">Explore graduation outcomes by county and school — visualized for clarity.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="row">
+        <label for="countySelect">Select County</label>
+        <select id="countySelect" aria-label="Select county">
+          <option value="">Loading counties...</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="schoolSelect">Select High School</label>
+        <select id="schoolSelect" aria-label="Select high school" disabled>
+          <option value="">Choose a county first</option>
+        </select>
+      </div>
+
+      <div id="schoolInfo" class="school-info" aria-live="polite">
+        <!-- Text for selected school appears here -->
+      </div>
+    </section>
+
+    <section class="chart card">
+      <div id="chart" style="width:100%;min-height:420px;"></div>
+    </section>
+
+    <footer class="footnote">
+      <small>Data source: uploaded CSV. Values with “&lt;” are treated as lower-than-cutoff and shown as zero for visualization but include the symbol in the text readout.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
